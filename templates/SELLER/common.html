@@ -1,0 +1,89 @@
+{% for message in messages %}
+  <script>
+    alert('{{ message }}');
+  </script>
+{% endfor %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bidout - Auction and Bidding</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'assets/images/bg/sm-logo.png' %}" type="image/gif" sizes="20x20">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <!-- Logo -->
+            <a class="navbar-brand" href="#">
+                <img src="{% static 'assets/images/bg/header3-logo.png' %}" alt="Logo" class="img-fluid" width="150">
+            </a>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu Items -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/sellerHome">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/sellerFeedback">Feedback</a></li>
+                    
+                    <!-- Dropdown for Products -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown">
+                            Products
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/viewProduct">View Products</a></li>
+                            <li><a class="dropdown-item" href="/addProduct">Add Products</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="/chat">Chat</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/sellerProfile">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/bidHistory">History</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-danger btn-sm" href="/login">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Bar (Mobile Friendly) -->
+    {% comment %} <div class="container mt-3">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-12">
+                <label for="searchBox">What are you looking for?</label>
+                <input type="text" class="form-control" id="searchBox" placeholder="Search Products, Category, Brand">
+            </div>
+        </div>
+    </div> {% endcomment %}
+
+    <!-- Content Block -->
+    <div class="container mt-4">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    {% comment %} <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-4">
+        <p class="mb-0">© 2025 Bidout. All rights reserved.</p>
+    </footer> {% endcomment %}
+
+    <!-- Bootstrap JS -->
+    <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends 'SELLER/common.html' %}
+{% block content %}
+{% load static %}
+
+<div class="blog-details-section pt-120 pb-120">
+  <div class="container">
+    <div class="row gy-4">
+      {% for i in data %}
+        <div class="col-lg-6 col-md-6 col-sm-12">
+          <div class="blog-details-single p-3 shadow-sm rounded bg-light">
+            <div class="blog-author d-flex flex-column align-items-center text-center">
+              <div class="author-image mb-3">
+                <img src="../static/media/{{ i.image }}" alt="image"
+                     class="img-fluid rounded-circle border"
+                     style="width: 120px; height: 120px; object-fit: cover;" />
+              </div>
+              <div class="author-details">
+                <h5 class="fw-bold text-capitalize">{{ i.firstName }} {{ i.lastName }}</h5>
+                <p class="mb-1 text-muted"><i class="bi bi-telephone"></i> {{ i.phone }}</p>
+                <p class="mb-1 text-muted"><i class="bi bi-envelope"></i> {{ i.email }}</p>
+                <p class="mb-3 text-muted"><i class="bi bi-geo-alt"></i> {{ i.place }}</p>
+                <a href="/updateSeller?id={{ i.id }}" class="btn btn-outline-success btn-sm">Update</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

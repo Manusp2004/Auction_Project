@@ -1,0 +1,292 @@
+{% for message in messages %}
+  <script>
+    alert('{{message}}')
+  </script>
+{% endfor %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Mirrored from demo.egenslab.com/html/bidout/preview/signup.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 29 Jun 2024 08:51:22 GMT -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retrobid</title>
+    <link rel="icon" href="{% static 'assets/images/bg/sm-logo.png ' %}" type="image/gif" sizes="20x20" />
+    <link rel="stylesheet" href="{% static 'assets/css/animate.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/all.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/boxicons.min.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap-icons.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/jquery-ui.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/swiper-bundle.min.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/slick-theme.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/slick.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/nice-select.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/odometer.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" />
+  </head>
+  <body>
+    {% comment %} <div class="preloader">
+      {% endcomment %}
+      <div class="loader">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="mobile-search">
+      <div class="container">
+        <div class="row d-flex justify-content-center">
+          <div class="col-md-11">
+            <label>What are you lookking for?</label>
+            <input type="text" placeholder="Search Products, Category, Brand" />
+          </div>
+          <div class="col-1 d-flex justify-content-end align-items-center">
+            <div class="search-cross-btn">
+              <i class="bi bi-x"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="header-area style-1">
+      <div class="header-logo">
+        <a href="#"><img alt="image" src="{% static 'assets/images/bg/header-logo.png' %}" /></a>
+      </div>
+      <div class="main-menu">
+        <div class="mobile-logo-area d-lg-none d-flex justify-content-between align-items-center">
+          <div class="mobile-logo-wrap">
+            <a href="#"><img alt="image" src="{% static 'assets/images/bg/header-logo.png' %}" /></a>
+          </div>
+          <div class="menu-close-btn">
+            <i class="bi bi-x-lg"></i>
+          </div>
+        </div>
+
+
+        <div class="d-lg-none d-block">
+          <form class="mobile-menu-form">
+            <div class="input-with-btn d-flex flex-column">
+              {% comment %} <input type="text" placeholder="Search here..." /> {% endcomment %}
+              {% comment %} <button type="submit" class="eg-btn btn--primary btn--sm">Search</button> {% endcomment %}
+              <a href="/" class="eg-btn btn--primary3 btn--sm">HOME</a>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="nav-right d-flex align-items-center">
+        
+        <div class="eg-btn btn--primary header-btn">
+          <a href="/">HOME</a>
+        </div>
+        <div class="mobile-menu-btn d-lg-none d-block">
+          <i class="bx bx-menu"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="inner-banner">
+      <div class="container">
+        <h2 class="inner-banner-title wow fadeInLeft" data-wow-duration="1.5s" data-wow-delay=".2s">Sign Up</h2>
+        {% comment %} <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="#">Home</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Sign Up</li>
+          </ol>
+        </nav> {% endcomment %}
+      </div>
+    </div>
+
+    <div class="signup-section pt-120 pb-120">
+      <img alt="image" src="{% static 'assets/images/bg/section-bg.png' %}" class="section-bg-top" />
+      <img alt="image" src="{% static 'assets/images/bg/section-bg.png' %}" class="section-bg-bottom" />
+      <div class="container">
+        <div class="row d-flex justify-content-center">
+          <div class="col-xl-6 col-lg-8 col-md-10">
+            <div class="form-wrapper wow fadeInUp" data-wow-duration="1.5s" data-wow-delay=".2s">
+              <div class="form-title">
+                <h3>Sign Up</h3>
+                <p>
+                  Do you already have an account? <a href="/login">Log in here</a>
+                </p>
+              </div>
+              {% comment %} ############################################################################################################################# {% endcomment %}
+              <form class="w-100" method="post" enctype="multipart/form-data" id="registrationForm">
+                {% csrf_token %}
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-inner">
+                      <label for="firstName">First Name *</label>
+                      <input 
+                        type="text" 
+                        id="firstName" 
+                        name="firstName" 
+                        placeholder="First Name" 
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-inner">
+                      <label for="lastName">Last Name *</label>
+                      <input 
+                        type="text" 
+                        id="lastName" 
+                        name="lastName" 
+                        placeholder="Last Name" 
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-inner">
+                      <label for="email">Email *</label>
+                      <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Email" 
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-inner">
+                      <label for="phone">Phone Number *</label>
+                      <input 
+                        type="text" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="Phone Number" 
+                        required 
+                        maxlength="10"
+                        minlength="10"
+                        title="Please enter a valid Indian phone number (e.g., 9876543210)"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-inner">
+                      <label for="place">Location *</label>
+                      <input 
+                        type="text" 
+                        id="place" 
+                        name="place" 
+                        placeholder="Location" 
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-inner">
+                      <label for="country">Country *</label>
+                      <select id="country" name="country" required>
+                        <option value="India" selected>India</option>
+                        <option value="United States">United States</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="Japan">Japan</option>
+                        <option value="China">China</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="South Africa">South Africa</option>
+                        <!-- Add more countries as needed -->
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-inner">
+                      <label for="image">Upload Image *</label>
+                      <input 
+                        type="file" 
+                        id="image" 
+                        name="image" 
+                        required 
+                        accept="image/*"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-inner">
+                      <label for="password">Password *</label>
+                      <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Password" 
+                        required 
+                        minlength="8"
+                      />
+                    </div>
+                  </div>
+
+                </div>
+                <button class="account-btn" type="submit">Create Account</button>
+              </form>
+              
+              
+              <script>
+                // Enable form submission only when all fields are valid
+                const form = document.getElementById("registrationForm");
+                const submitButton = document.getElementById("submitButton");
+              
+                form.addEventListener("input", () => {
+                  const allFieldsValid = form.checkValidity();
+                  submitButton.disabled = !allFieldsValid;
+                });
+              
+                // Toggle Password Visibility
+                document.getElementById("togglePassword").addEventListener("click", function () {
+                  const passwordInput = document.getElementById("password");
+                  const type = passwordInput.type === "password" ? "text" : "password";
+                  passwordInput.type = type;
+                  this.classList.toggle("bi-eye-slash");
+                  this.classList.toggle("bi-eye");
+                });
+              </script>
+              
+              {% comment %} ############################################################################################################################# {% endcomment %}
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script data-cfasync="false" src="../../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery-ui.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/wow.min.js' %}"></script>
+    <script src="{% static 'assets/js/swiper-bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/slick.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.nice-select.js' %}"></script>
+    <script src="{% static 'assets/js/odometer.min.js' %}"></script>
+    <script src="{% static 'assets/js/viewport.jquery.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+  </body>
+
+  <!-- Mirrored from demo.egenslab.com/html/bidout/preview/signup.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 29 Jun 2024 08:51:22 GMT -->
+</html>

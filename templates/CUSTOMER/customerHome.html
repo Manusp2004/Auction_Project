@@ -1,0 +1,69 @@
+{% extends 'CUSTOMER/common.html' %}
+{% block content %}
+{% load static %}
+
+<div class="live-auction-section pt-120 pb-120">
+    {% if data.bidstatus != 'Bid Ended' %}
+        {% if data %}
+            <div class="container">
+                <div class="row gy-4 mb-60 d-flex justify-content-center">
+                    {% for i in data %}
+                        {% if i.bidstatus != 'Bid Ended' %}
+                            <div class="col-lg-4 col-md-6 col-sm-10">
+                                <div class="eg-card auction-card1 wow fadeInDown" data-wow-duration="1s" data-wow-delay="0.2s">
+                                    <div class="auction-img">
+                                        <img src="../static/media/{{ i.image }}" alt="image" style="width: 350px; height: 200px;" />
+                                        <div class="author-area">
+                                            <div class="author-emo">
+                                                <img src="../static/assets/images/icons/admin.svg" alt="image" />
+                                            </div>
+                                            <div class="author-name">
+                                                <span>by {{ i.sellerid.firstName }} {{ i.sellerid.lastName }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="auction-content">
+                                        <h4><a href="#">{{ i.productName }}</a></h4>
+                                        <h6>{{ i.description }}</h6>
+                                        <p>Bidding Price: <span>Rs. {{ i.amount }}/-</span></p>
+                                        <div class="auction-card-bttm">
+                                            {% if i.bidStartDate <= today_date|date:'Y-m-d' and i.bidstatus != 'Bid Ended' %}
+                                                <a href="/placeBid?id={{ i.id }}" class="eg-btn btn--primary btn--sm">Place a Bid</a>
+                                            {% elif i.bidStartDate <= today_date|date:'Y-m-d' and i.bidstatus == 'Bid Ended' %}
+                                                <a class="eg-btn btn-danger btn--sm">BID ENDED</a>
+                                            {% elif i.bidStartDate > today_date|date:'Y-m-d' and i.bidStartDate != null %}
+                                                <a class="eg-btn btn-danger btn--sm">BIDDING ON {{ i.bidStartDate }}</a>
+                                            {% elif i.bidStartDate == null %}
+                                                <a class="eg-btn btn-danger btn--sm">Date Not Declared</a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <div class="hero-area hero-style-three">
+                <img src="{% static 'assets/images/bg/home3-banner.png' %}" alt="image" class="home3-banner img-fluid" />
+                <img src="{% static 'assets/images/bg/home3-ellipse.png' %}" alt="image" class="img-fluid banner-ellips" />
+                <div class="container-lg container-fluid">
+                    <div class="row d-flex justify-content-start align-items-end">
+                        <div class="col-xl-7 col-lg-7 px-0">
+                            <div class="banner3-content">
+                                <span class="wow fadeInDown" data-wow-duration="1.5s" data-wow-delay="0.5s">Welcome To SELLER PAGE</span>
+                                <h1 class="wow fadeInDown" data-wow-duration="1.5s" data-wow-delay="1s">Build, Sell & Collect Digital Items.</h1>
+                                <p class="wow fadeInUp" data-wow-duration="1.5s" data-wow-delay="1s">
+                                    Nulla facilisi. Maecenas ac tellus ut ligula interdum convallis. Nullam dapibus on erat in dolor posuere, none hendrerit lectus ornare. Suspendisse sit amet turpina sagittis, ultrices dui et, aliquam urna.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+
+{% endblock %}

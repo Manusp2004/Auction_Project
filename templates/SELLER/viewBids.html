@@ -1,0 +1,64 @@
+{% extends 'SELLER/common.html' %} 
+{% block content %}
+  {% load static %}
+
+  <div class="dashboard-section pt-120 pb-120">
+    <div class="container-fluid">
+      <h3 class="text-capitalize text-success">
+        <img src="../static/media/{{ img }}" width="150" class="img-fluid" alt="Product Image" />
+        {{ product }}
+      </h3>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="bg-dark text-light text-center">
+            <tr>
+              <th>Customer Name</th>
+              <th>Customer Image</th>
+              <th>Customer Phone</th>
+              <th>Highest Bid</th>
+              <th>Bid Amount (INR)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+              {% if i.amount == highest_bid %}
+                <tr class="bg-success text-light text-center">
+              {% else %}
+                <tr class="text-center">
+              {% endif %}
+                  <td>{{ i.customerId.firstName }} {{ i.customerId.lastName }}</td>
+                  <td>
+                    <img src="../static/media/{{ i.customerId.image }}" class="img-fluid rounded-circle" width="50" alt="Customer Image" />
+                  </td>
+                  <td>{{ i.customerId.phone }}</td>
+                  <td>Rs.{{ i.amount }} /-</td>
+                  <td>Rs.{{ i.productId.amount }} /-</td>
+
+                  {% if i.productId.bidStartDate > today_date|date:'Y-m-d' %}
+                    <td>
+                      <button class="btn btn-sm btn-primary">
+                        <img src="{% static 'assets/images/icons/aiction-icon.svg' %}" alt="icon" />
+                      </button>
+                    </td>
+                  {% elif i.productId.bidStartDate <= today_date|date:'Y-m-d' and i.productId.bidstatus != 'Bid Ended' %}
+                    <td>
+                      <a href="/declare_winner?bid={{ i.id }}&pid={{ i.productId.id }}&cid={{ i.customerId.id }}" class="btn btn-success btn-sm">
+                        Declare As Winner
+                      </a>
+                    </td>
+                  {% elif i.productId.bidStartDate <= today_date|date:'Y-m-d' and i.productId.bidstatus == 'Bid Ended' %}
+                    <td>
+                      <span class="badge bg-success p-2">Winner</span>
+                    </td>
+                  {% endif %}
+                </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

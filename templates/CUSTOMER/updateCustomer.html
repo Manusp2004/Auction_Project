@@ -1,0 +1,72 @@
+{% extends 'CUSTOMER/common.html' %}
+{% block content %}
+{% load static %}
+
+{% for i in data %}
+    <div class="dashboard-section pt-120 pb-120">
+      <div class="container">
+        <div class="row g-4">       
+          <div class="col-lg-9">
+            <div class="tab-content" id="v-pills-tabContent">
+              <div>
+                <div class="dashboard-profile">
+                  <div class="owner">
+                    <div class="image">
+                      <img alt="image" src="../static/media/{{ i.image }}" />
+                    </div>
+                    <div class="content">
+                      <h3>{{ i.firstName }} {{ i.lastName }}</h3>
+                    </div>
+                  </div>
+                  <div class="form-wrapper">
+                    <form method="post" enctype="multipart/form-data">
+                      {% csrf_token %}
+                      <div class="row">
+                        <div class="col-xl-6 col-lg-12 col-md-6">
+                          <div class="form-inner">
+                            <label>Frist Name *</label>
+                            <input type="text" placeholder="Your first name" name="firstName" value="{{ i.firstName }}" required/>
+                          </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-md-6">
+                          <div class="form-inner">
+                            <label>Last Name *</label>
+                            <input type="text" placeholder="Your last name" name="lastName" value="{{ i.lastName }}" required/>
+                          </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-md-6">
+                          <div class="form-inner">
+                            <label>Contact Number</label>
+                            <input type="text" placeholder="Your Phone" name="phone" value="{{ i.phone }}" required/>
+                          </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-12 col-md-6">
+                          <div class="form-inner">
+                            <label>Place</label>
+                            <input type="text" placeholder="Your Phone" name="place" value="{{ i.place }}" required/>
+                          </div>
+                        </div>      
+                        <div class="col-xl-6 col-lg-12 col-md-6">
+                          <div class="form-inner">
+                            <label>Profile Pic</label>
+                            <input type="file" name="image" />
+                          </div>
+                        </div>      
+                        <div class="col-12">
+                          <div class="button-group">
+                            <button type="submit" class="eg-btn profile-btn">Update Profile</button>
+                          </div>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endfor %}
+
+{% endblock %}

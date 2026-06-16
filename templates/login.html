@@ -1,0 +1,175 @@
+{% for message in messages %}
+  <script>
+    alert('{{message}}')
+  </script>
+{% endfor %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Mirrored from demo.egenslab.com/html/bidout/preview/signup.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 29 Jun 2024 08:51:22 GMT -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retrobid</title>
+    <link rel="icon" href="{% static 'assets/images/bg/sm-logo.png ' %}" type="image/gif" sizes="20x20" />
+    <link rel="stylesheet" href="{% static 'assets/css/animate.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/all.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/boxicons.min.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap-icons.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/jquery-ui.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/swiper-bundle.min.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/slick-theme.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/slick.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/nice-select.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/odometer.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" />
+  </head>
+  <body>
+  
+
+    <div class="mobile-search">
+      <div class="container">
+        <div class="row d-flex justify-content-center">
+          <div class="col-md-11">
+            <label>What are you lookking for?</label>
+            <input type="text" placeholder="Search Products, Category, Brand" />
+          </div>
+          <div class="col-1 d-flex justify-content-end align-items-center">
+            <div class="search-cross-btn">
+              <i class="bi bi-x"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="header-area style-1">
+      <div class="header-logo">
+        <a href="#"><img alt="image" src="{% static 'assets/images/bg/header-logo.png' %}" /></a>
+      </div>
+      <div class="main-menu">
+        <div class="mobile-logo-area d-lg-none d-flex justify-content-between align-items-center">
+          <div class="mobile-logo-wrap">
+            <a href="#"><img alt="image" src="{% static 'assets/images/bg/header-logo.png' %}" /></a>
+          </div>
+          <div class="menu-close-btn">
+            <i class="bi bi-x-lg"></i>
+          </div>
+        </div>
+
+
+        <div class="d-lg-none d-block">
+          <form class="mobile-menu-form">
+            <div class="input-with-btn d-flex flex-column">
+              {% comment %} <input type="text" placeholder="Search here..." /> {% endcomment %}
+              {% comment %} <button type="submit" class="eg-btn btn--primary btn--sm">Search</button> {% endcomment %}
+              <a href="/" class="eg-btn btn--primary3 btn--sm">HOME</a>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="nav-right d-flex align-items-center">
+        
+        <div class="eg-btn btn--primary header-btn">
+          <a href="/">HOME</a>
+        </div>
+        <div class="mobile-menu-btn d-lg-none d-block">
+          <i class="bx bx-menu"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="inner-banner">
+      <div class="container">
+        <h2 class="inner-banner-title wow fadeInLeft" data-wow-duration="1.5s" data-wow-delay=".2s">SIGN IN</h2>
+        {% comment %} <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="#">Home</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">SIGN IN</li>
+          </ol>
+        </nav> {% endcomment %}
+      </div>
+    </div>
+
+    <div class="signup-section pt-120 pb-120 mb-5">
+      <img alt="image" src="{% static 'assets/images/bg/section-bg.png' %}" class="section-bg-top" />
+      <img alt="image" src="{% static 'assets/images/bg/section-bg.png' %}" class="section-bg-bottom" />
+      <div class="container mb-5">
+        <div class="row d-flex justify-content-center mb-5">
+          <div class="col-xl-6 col-lg-8 col-md-10 mb-5">
+            <div class="form-wrapper wow fadeInUp" data-wow-duration="1.5s" data-wow-delay=".2s">
+              <div class="form-title">
+                <h3>SIGN IN</h3>
+                <p>
+                  Do not have an account? Sign Up as <a href="/customerSignup">Customer</a> / <a href="/sellerSignup">Seller</a>
+                </p>
+              </div>
+{% comment %} ################################################################################################################################################ {% endcomment %}
+              <form class="w-100" method="post">
+                {% csrf_token %} 
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-inner">
+                      <label>Enter Your Email *</label>
+                      <input type="text" placeholder="Enter Your Email" name="email"/>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="form-inner">
+                      <label>Password *</label>
+                      <input type="password" name="password" id="password" placeholder="Create A Password" />
+                      <i class="bi bi-eye-slash" id="togglePassword"></i>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="form-agreement form-inner d-flex justify-content-between flex-wrap">
+                      <div class="form-group">
+                        <input type="checkbox" id="html" />
+                        {% comment %} <label for="html">I agree to the Terms & Policy</label> {% endcomment %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="account-btn">LOGIN</button>
+              </form>
+{% comment %} ################################################################################################################################################ {% endcomment %}
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script data-cfasync="false" src="../../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery-ui.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/wow.min.js' %}"></script>
+    <script src="{% static 'assets/js/swiper-bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/slick.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.nice-select.js' %}"></script>
+    <script src="{% static 'assets/js/odometer.min.js' %}"></script>
+    <script src="{% static 'assets/js/viewport.jquery.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+  </body>
+
+  <!-- Mirrored from demo.egenslab.com/html/bidout/preview/signup.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 29 Jun 2024 08:51:22 GMT -->
+</html>

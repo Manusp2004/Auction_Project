@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bidout - Auction and Bidding HTML Template</title>
+    {% load static %}
+    <link rel="icon" href="{% static 'assets/images/bg/sm-logo.png' %}" type="image/gif" sizes="20x20">
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+<body>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="{% static 'assets/images/bg/header3-logo.png' %}" class="img-fluid" alt="Logo" width="120">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/customerHome">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/customerFeedback">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/customerProfile">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/cusViewProducts">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/cusBids">My Bids</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reply">Chat</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-danger text-white" href="/login">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content Section -->
+    <div class="container mt-4">
+        {% block content %}
+        {% endblock %}
+    </div>
+    
+ 
+    
+    <!-- Scripts -->
+    <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{% extends 'ADMIN/common.html' %}
+{% block content %}
+{% load static %}
+
+
+<div class="auction-details-section pt-120">
+  <div class="container">
+
+    <div class="row d-flex justify-content-center g-4">
+      <div class="col-lg-8">
+        <ul class="nav nav-pills d-flex flex-row justify-content-start gap-sm-4 gap-3 mb-45 wow fadeInDown" data-wow-duration="1.5s" data-wow-delay=".2s" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active details-tab-btn" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">APPROVED CUSTOMER</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link details-tab-btn" id="pills-bid-tab" data-bs-toggle="pill" data-bs-target="#pills-bid" type="button" role="tab" aria-controls="pills-bid" aria-selected="false">PENDING CUSTOMER</button>
+          </li>
+          {% comment %} <li class="nav-item" role="presentation">
+            <button class="nav-link details-tab-btn" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Other Auction</button>
+          </li> {% endcomment %}
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade show active wow fadeInUp" data-wow-duration="1.5s" data-wow-delay=".2s" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+            <div class="describe-content">
+            
+              <div class="bid-list-area">
+                <ul class="bid-list">
+                  {% for i in approvedcustomers %}
+                  <li>
+                    <div class="row d-flex align-items-center">
+                      <div class="col-7">
+                        <div class="bidder-area">
+                          <div class="bidder-img">
+                            <img alt="image" style="border-radius" src="../static/media/{{ i.image }}" />
+                          </div>
+                          <div class="bidder-content">
+                            <a href="#"><h6 style="text-transform: capitalize;">{{ i.firstName }} {{ i.lastName }} </h6></a>
+                            <p>{{ i.email }}</p>
+                            <p>{{ i.phone }}</p>
+                            <p>{{ i.place }}</p>
+                            {% comment %} <p>{{ i.loginId.id }}</p> {% endcomment %}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-5 text-end">
+                        <div class="bid-time">
+                          <p><a href="/deleteCustomer?id={{i.loginId.id}}" class="btn btn-outline-danger">DELETE</a></p>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                  {% endfor %}
+
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pills-bid" role="tabpanel" aria-labelledby="pills-bid-tab">
+            <div class="bid-list-area">
+              <ul class="bid-list">
+                {% for i in pendingcustomers %}
+                <li>
+                  <div class="row d-flex align-items-center">
+                    <div class="col-7">
+                      <div class="bidder-area">
+                        <div class="bidder-img">
+                          <img alt="image" style="border-radius" src="../static/media/{{ i.image }}" />
+                        </div>
+                        <div class="bidder-content">
+                          <a href="#"><h6 style="text-transform: capitalize;">{{ i.firstName }} {{ i.lastName }} </h6></a>
+                          <p>{{ i.email }}</p>
+                          <p>{{ i.phone }}</p>
+                          <p>{{ i.place }}</p>
+                          {% comment %} <p>{{ i.loginId.id }}</p> {% endcomment %}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-5 text-end">
+                      <div class="bid-time">
+                        <p><a href="/approveCustomer?id={{i.loginId.id}}" class="btn btn-outline-success">APPROOVE</a></p>
+                      </div><br>
+                      <div class="bid-time">
+                        <p><a href="/deleteCustomer?id={{i.loginId.id}}" class="btn btn-outline-danger">REJECT</a></p>
+                      </div>
+                    </div>
+                  </div>
+                </li>                
+                {% endfor %}
+              </ul>
+            </div>
+          </div>      
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'ADMIN/common.html' %}
+{% block content %}
+{% load static %}
+
+<div class="dashboard-section pt-120 pb-120">
+  <div class="container-fluid">
+    <h3 class="text-capitalize text-success text-center">BIDDING HISTORY</h3>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped text-center">
+        <thead class="bg-dark">
+          <tr>
+            <th class="text-light">Product</th>
+            <th class="text-light">Customer Details</th>
+            <th class="text-light">Seller Details</th>
+            <th class="text-light">Bid Date</th>
+            <th class="text-light">Starting Bid Amount (INR)</th>
+            <th class="text-light">Bid Amount (INR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td>
+              <img src="../static/media/{{ i.productId.image }}" alt="Product" class="rounded-circle img-fluid" width="50" height="50">
+              <br> {{ i.productId.productName }}
+            </td>
+            <td>
+              <img src="../static/media/{{ i.customerId.image }}" alt="Customer" class="rounded-circle img-fluid" width="50" height="50">
+              <br> {{ i.customerId.firstName }} {{ i.customerId.lastName }}
+              <br> {{ i.customerId.phone }}
+            </td>
+            <td>
+              <img src="../static/media/{{ i.productId.sellerid.image }}" alt="Seller" class="rounded-circle img-fluid" width="50" height="50">
+              <br> {{ i.productId.sellerid.firstName }} {{ i.productId.sellerid.lastName }}
+              <br> {{ i.productId.sellerid.phone }}
+            </td>
+            <td>{{ i.productId.bidStartDate }}</td>
+            <td>Rs. {{ i.productId.amount }} /-</td>
+            <td>Rs. {{ i.amount }} /-</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 768px) {
+    .table-responsive {
+      overflow-x: auto;
+    }
+    .table td,
+    .table th {
+      white-space: nowrap;
+      font-size: 14px;
+    }
+  }
+</style>
+
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends 'CUSTOMER/common.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+  /* Mobile-first responsive styles */
+  .dashboard-section {
+    padding: 60px 0;
+  }
+  
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .eg-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .eg-table th, .eg-table td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .eg-table th {
+    background-color: #343a40;
+    color: white;
+    position: sticky;
+    top: 0;
+  }
+  
+  .eg-table img {
+    max-width: 80px;
+    height: auto;
+    display: block;
+  }
+  
+  /* Stacked table layout for mobile */
+  @media (max-width: 768px) {
+    .dashboard-section {
+      padding: 30px 0;
+    }
+    
+    .eg-table {
+      display: block;
+    }
+    
+    .eg-table thead {
+      display: none;
+    }
+    
+    .eg-table tbody, .eg-table tr, .eg-table td {
+      display: block;
+      width: 100%;
+    }
+    
+    .eg-table tr {
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    
+    .eg-table td {
+      padding: 8px 10px;
+      border: none;
+      border-bottom: 1px solid #eee;
+      position: relative;
+      padding-left: 40%;
+    }
+    
+    .eg-table td:last-child {
+      border-bottom: none;
+    }
+    
+    .eg-table td:before {
+      content: attr(data-label);
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      width: 35%;
+      font-weight: bold;
+      color: #333;
+    }
+    
+    .eg-table img {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    
+    .eg-table td[data-label="Image"] {
+      padding-left: 10px;
+      text-align: center;
+    }
+    
+    .eg-table td[data-label="Image"]:before {
+      display: none;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .eg-table td {
+      padding-left: 35%;
+      font-size: 14px;
+    }
+    
+    .eg-table td:before {
+      font-size: 13px;
+    }
+    
+    .btn {
+      padding: 5px 10px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<div class="dashboard-section pt-120 pb-120">
+  <div class="container-fluid">
+    <h3 class="text-capitalize text-success mb-4" style="font-weight: 700;">
+      My biddings
+    </h3>
+
+    <div class="table-wrapper">
+      <table class="eg-table order-table table mb-0">
+        <thead>
+          <tr class="bg-dark">
+            <th class="text-light">Product</th>
+            <th class="text-light">Product Image</th>
+            <th class="text-light">Seller Name</th>
+            <th class="text-light">Bid Date</th>
+            <th class="text-light">Starting Bid (INR)</th>
+            <th class="text-light">My Bid (INR)</th>
+            <th class="text-light">Status</th>
+          </tr>
+        </thead>
+        {% for i in data %}
+          <tbody>
+            <tr class="text-capitalize">
+              <td data-label="Product">{{ i.productId.productName }}</td>
+              <td data-label="Product Image">
+                <img alt="image" src="../static/media/{{ i.productId.image }}" class="img-fluid" />
+              </td>
+              <td data-label="Seller Name">{{ i.productId.sellerid.firstName }} {{ i.productId.sellerid.lastName }}</td>
+              <td data-label="Bid Date">{{ i.productId.bidStartDate }}</td>
+              <td data-label="Starting Bid">Rs.{{ i.productId.amount }} /-</td>
+              <td data-label="My Bid">Rs.{{ i.amount }} /-</td>   
+              {% if i.productId.customerid_id == cusId and i.productId.paymentStatus != 'PAID' %}
+              <td data-label="Status">
+                <a href="/pay?pid={{i.productId.id}}" class="btn btn-success mb-2">PAYMENT</a>
+                <div style="font-weight: 900; font-family: 'monospace'; font-size: 16px;color:green">
+                  You won the Bid
+                </div>
+              </td>
+              {% else %}
+              <td data-label="Status">
+                <div style="font-weight: 900; font-family: 'monospace'; font-size: 16px;color:green">
+                  You won the Bid
+                </div>
+              </td>     
+              {% endif %}
+            </tr>
+          </tbody>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

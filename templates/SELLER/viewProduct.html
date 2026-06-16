@@ -1,0 +1,65 @@
+{% extends 'SELLER/common.html' %}
+{% block content %}
+  {% load static %}
+
+  <div class="live-auction-section pt-120 pb-120">
+    <div class="container">
+      <div class="row gy-4 pt-10 mb-60 d-flex justify-content-center">
+        {% for i in data %}
+          <div class="col-lg-4 col-md-6 col-sm-10">
+            <div data-wow-duration="1s" data-wow-delay="0.2s" class="eg-card auction-card1 wow fadeInDown">
+              <div class="auction-img">
+                <img style="width: 400px; height: 300px;" alt="image" src="../static/media/{{ i.image }}" />
+                {% comment %} <div class="auction-timer">
+                  <div class="countdown" id="timer1">
+                    <h4><span id="hours1">05</span>H : <span id="minutes1">52</span>M : <span id="seconds1">32</span>S</h4>
+                  </div>
+                </div> {% endcomment %}
+                {% comment %} <div class="author-area"> {% endcomment %}
+                  {% comment %} <div class="author-emo"> {% endcomment %}
+                    {% comment %} <img alt="image" src="../static/assets/images/icons/admin.svg" /> {% endcomment %}
+                  {% comment %} </div> {% endcomment %}
+                  {% comment %} <div class="author-name"> {% endcomment %}
+                    {% comment %} <span>by {{ i.sellerid.firstName }} {{ i.sellerid.lastName }}</span> {% endcomment %}
+                  {% comment %} </div> {% endcomment %}
+                {% comment %} </div> {% endcomment %}
+              </div>
+              <div class="auction-content">
+                <h4><a href="#">{{ i.productName }}</a></h4>
+                <h6>{{ i.description }}</h6>
+                <p>
+                  Bidding Price : <span>Rs. {{ i.amount }}/-</span>
+                </p>
+                <div class="auction-card-bttm">
+                  <a href="/viewBids?id={{i.id}}" class="eg-btn btn--primary btn--sm">View</a>
+                  {% if i.bidstatus == 'PENDING' %}
+                  <a href="/deleteProduct?id={{i.id}}" class="btn btn-danger">DELETE</a>
+                  {% endif %}
+                  <div class="share-area">
+                    {% comment %} <ul class="social-icons d-flex">
+                      <li>
+                        <a href="https://www.facebook.com/"><i class="bx bxl-facebook"></i></a>
+                      </li>
+                      <li>
+                        <a href="https://www.twitter.com/"><i class="bx bxl-twitter"></i></a>
+                      </li>
+                      <li>
+                        <a href="https://www.pinterest.com/"><i class="bx bxl-pinterest"></i></a>
+                      </li>
+                      <li>
+                        <a href="https://www.instagram.com/"><i class="bx bxl-instagram"></i></a>
+                      </li>
+                    </ul>
+                    <div>
+                      <a href="#" class="share-btn"><i class="bx bxs-share-alt"></i></a>
+                    </div> {% endcomment %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

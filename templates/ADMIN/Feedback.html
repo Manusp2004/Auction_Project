@@ -1,0 +1,44 @@
+{% extends 'ADMIN/common.html' %}
+{% block content %}
+  {% load static %}
+  <div class="testimonial-section pt-80 pb-80">
+    <div class="container">
+      <div class="row d-flex justify-content-center">
+        <div class="col-sm-12 col-md-10 col-lg-8 col-xl-6">
+          <div class="section-title1">
+            <h2>FEEDBACK</h2>
+          </div>
+        </div>
+      </div>
+      {% for i in data %}
+      <div class="row justify-content-center position-relative">
+        <div class="swiper testimonial-slider">
+          <div class="swiper-wrapper">
+              <div class="testimonial-single hover-border1 wow fadeInDown" data-wow-duration="1.5s" data-wow-delay=".2s">
+                <div class="testi-img">
+                  {% if i.sellerId.image  %}
+                  <img alt="image" src="../static/media/{{i.sellerId.image }}"/>
+                  {% elif i.customerId.image %}
+                  <img alt="image" src="../static/media/{{i.customerId.image }}"/>
+                  {% endif %}
+                </div>
+                <div class="testi-content">
+                  <p class="para" style="width: 750px;">{{ i.feedback }}</p>
+                  <div class="testi-designation">
+                    <h5><a href="#" style="text-transform: capitalize;">{{i.sellerId.firstName }} {{i.sellerId.lastName }}</a></h5>
+                    <h5><a href="#" style="text-transform: capitalize;">{{i.customerId.firstName }} {{i.customerId.lastName }}</a></h5>
+                    <p>{{ i.sellerId.loginId.user_type }}</p>
+                    <p>{{ i.customerId.loginId.user_type }}</p>
+                  </div>
+                  {% comment %} <a href="#" style="float: right;"><i class="fa fa-trash text-danger" aria-hidden="true"></i></a> {% endcomment %}
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+      <br>
+      {% endfor %}
+
+    </div>
+  </div>
+{% endblock %}

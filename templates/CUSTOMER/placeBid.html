@@ -1,0 +1,86 @@
+{% extends 'CUSTOMER/common.html' %}
+{% block content %}
+  {% load static %}
+  {% for i in data %}
+    <div class="auction-details-section pt-120">
+      <div class="container">
+        <div class="row g-4 mb-50">
+          <div class="col-xl-4 col-lg-7 d-flex flex-row align-items-start justify-content-lg-start justify-content-center flex-md-nowrap flex-wrap gap-4">
+            <div class="tab-content mb-4 d-flex justify-content-lg-start justify-content-center wow fadeInUp" data-wow-duration="1.5s" data-wow-delay=".4s">
+              <div class="tab-pane big-image fade show active" id="gallery-img1">
+                <img alt="image" src="../static/media/{{ i.image }}" class="img-fluid" />
+              </div>
+              <div class="tab-pane big-image fade" id="gallery-img3">
+                <div class="auction-gallery-timer d-flex align-items-center justify-content-center">
+                  <h3 id="countdown-timer-3">&nbsp;</h3>
+                </div>
+                <img alt="image" src="assets/images/bg/prod-gallery3.png" class="img-fluid" />
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4 col-lg-5">
+            <div class="product-details-right wow fadeInDown" data-wow-duration="1.5s" data-wow-delay=".2s">
+              <h3>{{ i.productName }}</h3>
+              <p class="para">{{ i.description }}</p>
+              {% comment %} <h4>Bidding Price: <span>$465.00</span></h4> {% endcomment %}
+              <div class="bid-form">
+                <div class="form-title">
+                  <h5>Bid Now</h5>
+                  <p>Bid Amount : Minimum Bid {{ i.amount }}/-</p>
+                  {% if min_amount_value == null %}
+                    <p>Bid Amount : Highest Bid {{ i.amount }}/-</p>
+                  {% else %}
+                    <p>Bid Amount : Highest Bid {{ min_amount_value }}/-</p>
+                  {% endif %}
+                </div>
+                {% comment %} {{ minAmount }} {% endcomment %}
+                {% if min_amount_value == null %}
+                  <form method="post">
+                    {% csrf_token %}
+                    <div class="form-inner gap-2">
+                      {% comment %} <input type="number" placeholder="" value="{{ i.amount }}" min="{{ i.amount }}" name="bidAmount" /> {% endcomment %}
+
+                      <input id="bidAmount" type="number" placeholder="enter your amount" name="bidAmount" required />
+
+                      <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                          // Fetching the value rendered by the backend, assuming it is passed correctly
+                          var minAmountValue = parseInt('{{ i.amount }}')
+                        
+                          // Set the min attribute to min_amount_value + 1
+                          document.getElementById('bidAmount').setAttribute('min', minAmountValue + 1)
+                        })
+                      </script>
+
+                      <button class="eg-btn btn--primary btn--sm" type="submit">Place Bid</button>
+                    </div>
+                  </form>
+                {% else %}
+                  <form method="post">
+                    {% csrf_token %}
+                    <div class="form-inner gap-2">
+                      {% comment %} <input type="number" placeholder="" value="{{ min_amount_value }}" min="{{ min_amount_value }}" name="bidAmount" /> {% endcomment %}
+
+                      <input id="bidAmountInput" type="number" placeholder="" value="{{ min_amount_value }}" name="bidAmount" />
+
+                      <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                          // Fetching the value rendered by the backend, assuming it is passed correctly
+                          var minAmountValue = parseInt('{{ min_amount_value }}')
+                        
+                          // Set the min attribute to min_amount_value + 1
+                          document.getElementById('bidAmountInput').setAttribute('min', minAmountValue + 1)
+                        })
+                      </script>
+                      <button class="eg-btn btn--primary btn--sm" type="submit">Place Bid</button>
+                    </div>
+                  </form>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+{% endblock %}

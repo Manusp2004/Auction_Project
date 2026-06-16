@@ -1,0 +1,52 @@
+{% extends 'CUSTOMER/common.html' %}
+{% block content %}
+  {% load static %}
+
+  <div class="blog-details-section pt-120 pb-120">
+    <div class="container">
+      <div class="row gy-5">
+        {% for i in data %}
+          <div class="col-lg-6 col-md-12">
+            <div class="blog-details-single">
+              <div class="blog-img"></div>
+
+              <div class="blog-author d-flex gap-4 flex-wrap align-items-center">
+                <div class="author-image">
+                  <img alt="image" src="../static/media/{{ i.image }}" class="img-fluid rounded-circle" style="max-width: 100px; height: auto;" />
+                </div>
+                <div class="author-detials text-md-start text-center w-100">
+                  <h5 class="text-capitalize">{{ i.firstName }} {{ i.lastName }}</h5>
+                  <p class="para">{{ i.phone }}</p>
+                  <p class="para">{{ i.email }}</p>
+                  <p class="para">{{ i.place }}</p>
+                  <p>
+                    <a href="/updateCustomer?id={{ i.id }}" class="btn btn-outline-success w-100">UPDATE</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @media (max-width: 768px) {
+      .blog-author {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .author-image img {
+        width: 80px;
+        height: 80px;
+      }
+      .btn-outline-success {
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+
+{% endblock %}
